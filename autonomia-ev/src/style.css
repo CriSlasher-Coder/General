@@ -1,6 +1,7 @@
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
+  font-size: 14px;
 }
 
 * {
@@ -9,4 +10,294 @@
 
 body {
   margin: 0;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+#sidebar {
+  width: 400px;
+  min-width: 320px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+}
+
+#map {
+  flex: 1;
+  min-height: 300px;
+}
+
+@media (max-width: 700px) {
+  #app {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+  #sidebar {
+    width: 100%;
+    border-right: none;
+  }
+  #map {
+    height: 45vh;
+  }
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.subtitle {
+  margin: 2px 0 10px;
+  color: #64748b;
+}
+
+.panel-section {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.panel-section h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.panel-section h3 {
+  margin: 10px 0 6px;
+  font-size: 0.9rem;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.field span {
+  color: #475569;
+}
+
+.field input,
+.field select {
+  padding: 5px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.buttons {
+  margin-top: 10px;
+}
+
+button {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+button.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+button.primary:disabled {
+  background: #93c5fd;
+  border-color: #93c5fd;
+  cursor: wait;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: #2563eb;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.75rem;
+  margin: 4px 0;
+}
+
+.alert {
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin: 0 0 8px;
+}
+
+.alert-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.alert-danger {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.progress {
+  color: #2563eb;
+  font-style: italic;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.stat {
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.stat-value {
+  font-weight: 600;
+}
+
+.stat.ok .stat-value {
+  color: #15803d;
+}
+
+.stat.warn .stat-value {
+  color: #b45309;
+}
+
+.stat.danger .stat-value {
+  color: #b91c1c;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 64px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  margin-bottom: 3px;
+}
+
+.bar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+}
+
+.bar-value {
+  text-align: right;
+  color: #475569;
+}
+
+.elevation-chart {
+  width: 100%;
+  height: auto;
+}
+
+.elevation-chart .tick {
+  font-size: 8px;
+  fill: #64748b;
+}
+
+.elevation-chart .grid {
+  stroke: #e2e8f0;
+  stroke-width: 0.5;
+}
+
+.geo-results {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.geo-results li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.78rem;
+}
+
+.geo-name {
+  flex: 1;
+}
+
+.geo-actions button {
+  padding: 3px 6px;
+  font-size: 0.72rem;
+}
+
+#geo-q {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* Marcadores del mapa */
+.marker-dot-wrap {
+  background: none;
+  border: none;
+}
+
+.marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.marker-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  white-space: nowrap;
+  margin-top: 1px;
 }
