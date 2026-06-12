@@ -1,0 +1,72 @@
+/** Textos de la interfaz, centralizados. */
+export const STR = {
+  appTitle: 'Autonomía EV',
+  appSubtitle: 'Calculadora de energía de viaje',
+
+  // Errores de servicios externos
+  errRouting: 'El servicio de rutas no está disponible. Intenta de nuevo en unos minutos.',
+  errNoRoute: 'No se encontró una ruta entre los puntos seleccionados.',
+  errElevation: 'No se pudo obtener la elevación del terreno.',
+  errWeather: 'No se pudo obtener el clima.',
+  errGeocoding: 'No se pudo buscar la dirección.',
+  errTimeout: 'El servicio externo demoró demasiado en responder.',
+
+  // Avisos de degradación
+  warnNoElevation: 'Cálculo sin pendientes: no se pudo obtener la elevación.',
+  warnNoWeather: 'Clima no disponible: se asume 15 °C sin viento.',
+
+  // Progreso
+  progressRoute: 'Calculando ruta…',
+  progressElevation: 'Obteniendo elevación…',
+  progressWeather: 'Consultando clima…',
+  progressSimulating: 'Simulando consumo…',
+
+  // Panel
+  vehicleSection: 'Vehículo',
+  brand: 'Marca',
+  model: 'Modelo',
+  searchSpecs: 'Buscar especificaciones en línea',
+  specsNote: 'Valores aproximados: verifica y ajusta según tu vehículo.',
+  massKg: 'Masa (kg)',
+  cd: 'Coef. arrastre (Cd)',
+  frontalArea: 'Área frontal (m²)',
+  crr: 'Coef. rodadura (Crr)',
+  drivetrainEff: 'Eficiencia tren motriz (%)',
+  regenEff: 'Eficiencia regeneración (%)',
+  maxRegenKw: 'Potencia regen máx (kW)',
+  batteryKwh: 'Capacidad batería (kWh)',
+  socFloor: 'Piso de batería PHEV (%)',
+  fuelTank: 'Estanque (L)',
+  iceEff: 'Eficiencia motor bencina (%)',
+  tripSection: 'Viaje',
+  initialSoc: 'Batería inicial (%)',
+  initialFuel: 'Bencina inicial (L)',
+  extraLoad: 'Carga extra: ocupantes + equipaje (kg)',
+  hvacLabel: 'Climatización',
+  hvacOff: 'Apagada',
+  hvacAuto: 'Automática',
+  calculate: 'Calcular',
+  clear: 'Limpiar',
+  mapHint: 'Haz clic en el mapa para fijar origen y destino.',
+
+  // Resultados
+  resultsTitle: 'Resultados',
+  distance: 'Distancia',
+  duration: 'Tiempo',
+  energyUsed: 'Energía eléctrica',
+  avgConsumption: 'Consumo medio',
+  arrivalSoc: 'Batería al llegar',
+  fuelUsed: 'Bencina consumida',
+  fuelRemaining: 'Bencina restante',
+  evRangeEnd: 'Batería útil agotada en el km',
+  breakdownTitle: 'Desglose de energía',
+  bdRolling: 'Rodadura',
+  bdAero: 'Aerodinámica',
+  bdGrade: 'Pendiente',
+  bdHvac: 'Climatización',
+  bdRegen: 'Regenerado',
+  warnLowSoc: 'Llegarás con menos del 10 % de batería.',
+  warnNotFeasibleEv: (km: string) => `No llegarás: batería agotada en el km ${km}.`,
+  warnNotFeasiblePhev: (km: string) => `No llegarás: bencina agotada en el km ${km}.`,
+  errNoPoints: 'Selecciona origen y destino en el mapa.',
+} as const;
