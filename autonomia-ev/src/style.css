@@ -279,6 +279,34 @@ button.primary:disabled {
   border-radius: 6px;
 }
 
+.segments {
+  margin-top: 8px;
+  font-size: 0.78rem;
+}
+
+.segments summary {
+  cursor: pointer;
+  color: #2563eb;
+}
+
+.segments table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.segments th,
+.segments td {
+  text-align: right;
+  padding: 2px 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.segments th:first-child,
+.segments td:first-child {
+  text-align: left;
+}
+
 /* Marcadores del mapa */
 .marker-dot-wrap {
   background: none;

@@ -88,8 +88,98 @@ export function renderResults(
         ${bar(STR.bdHvac, b.hvacJ, maxJ, '#f59e0b')}
         ${bar(STR.bdRegen, -b.regenJ, maxJ, '#16a34a')}
       </div>
+      ${segmentTable(trip, isPhev)}
     </section>
   `;
+}
+
+/** Tabla colapsable con el viaje agregado en ~15 tramos. */
+function segmentTable(trip: TripResult, isPhev: boolean): string {
+  const chunks = chunkSegments(trip, 15);
+  if (chunks.length === 0) return '';
+  const rows = chunks
+    .map(
+      (c) => `
+      <tr>
+        <td>${(c.fromM / 1000).toFixed(0)}–${(c.toM / 1000).toFixed(0)}</td>
+        <td>${Math.round(c.avgSpeedKmh)}</td>
+        <td>${(c.avgGrade * 100).toFixed(1)} %</td>
+        <td>${jToKwh(c.energyJ).toFixed(2)}</td>
+        <td>${c.socEndPct.toFixed(0)} %</td>
+        ${isPhev ? `<td>${c.mode === 'ice' ? '⛽' : '🔋'}</td>` : ''}
+      </tr>`,
+    )
+    .join('');
+  return `
+    <details class="segments">
+      <summary>Detalle por tramos</summary>
+      <table>
+        <thead>
+          <tr><th>km</th><th>km/h</th><th>Pend.</th><th>kWh</th><th>SoC</th>${isPhev ? '<th>Modo</th>' : ''}</tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </details>`;
+}
+
+interface SegmentChunk {
+  fromM: number;
+  toM: number;
+  avgSpeedKmh: number;
+  avgGrade: number;
+  energyJ: number;
+  socEndPct: number;
+  mode: 'ev' | 'ice';
+}
+
+function chunkSegments(trip: TripResult, target: number): SegmentChunk[] {
+  if (trip.segments.length === 0 || trip.totalDistanceM <= 0) return [];
+  const chunkM = trip.totalDistanceM / target;
+  const chunks: SegmentChunk[] = [];
+  let cursorM = 0;
+  let acc: SegmentChunk | null = null;
+  let accTimeS = 0;
+  let iceM = 0;
+
+  for (const s of trip.segments) {
+    if (!acc) {
+      acc = {
+        fromM: cursorM,
+        toM: cursorM,
+        avgSpeedKmh: 0,
+        avgGrade: 0,
+        energyJ: 0,
+        socEndPct: s.socEndPct,
+        mode: 'ev',
+      };
+      accTimeS = 0;
+      iceM = 0;
+    }
+    acc.toM += s.distanceM;
+    accTimeS += s.durationS;
+    acc.avgGrade += s.grade * s.distanceM;
+    acc.energyJ += -s.batteryDeltaJ;
+    acc.socEndPct = s.socEndPct;
+    if (s.mode === 'ice') iceM += s.distanceM;
+    cursorM += s.distanceM;
+    if (acc.toM - acc.fromM >= chunkM) {
+      finishChunk(acc, accTimeS, iceM);
+      chunks.push(acc);
+      acc = null;
+    }
+  }
+  if (acc && acc.toM > acc.fromM) {
+    finishChunk(acc, accTimeS, iceM);
+    chunks.push(acc);
+  }
+  return chunks;
+}
+
+function finishChunk(c: SegmentChunk, timeS: number, iceM: number): void {
+  const distM = c.toM - c.fromM;
+  c.avgSpeedKmh = timeS > 0 ? (distM / timeS) * 3.6 : 0;
+  c.avgGrade = distM > 0 ? c.avgGrade / distM : 0;
+  c.mode = iceM > distM / 2 ? 'ice' : 'ev';
 }
 
 export function renderError(container: HTMLElement, message: string): void {
