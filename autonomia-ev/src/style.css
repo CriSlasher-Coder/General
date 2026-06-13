@@ -307,6 +307,171 @@ button.primary:disabled {
   text-align: left;
 }
 
+/* Ubicaciones (origen / destino) */
+.loc-field {
+  margin-bottom: 6px;
+}
+
+.loc-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loc-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.loc-dot-a {
+  background: #16a34a;
+}
+
+.loc-dot-b {
+  background: #dc2626;
+}
+
+.loc-row input[type='search'] {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.loc-geo {
+  flex: none;
+  padding: 6px 8px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.loc-geo:disabled {
+  opacity: 0.5;
+}
+
+.loc-status:empty {
+  display: none;
+}
+
+/* Historial y calibración */
+.calibration-chip {
+  display: inline-block;
+  background: #ecfccb;
+  color: #3f6212;
+  border: 1px solid #bef264;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trip-row {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+
+.trip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.trip-route {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-meta {
+  color: #64748b;
+  font-size: 0.72rem;
+  margin: 2px 0 4px;
+}
+
+.trip-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: #94a3b8;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-right: 4px;
+}
+
+.trip-actual .trip-tag {
+  background: #16a34a;
+}
+
+.trip-predicted {
+  color: #475569;
+}
+
+.trip-actual {
+  margin-top: 4px;
+  color: #166534;
+}
+
+.trip-del {
+  font-size: 0.72rem;
+  color: #b91c1c;
+  flex: none;
+}
+
+.actual-form {
+  margin-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 6px;
+}
+
+.actual-form summary {
+  cursor: pointer;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.actual-form .field {
+  margin-top: 5px;
+}
+
+.photo-label {
+  display: inline-block;
+  margin-top: 8px;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.photo-thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 120px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.actual-form .save-actual {
+  margin-top: 8px;
+  width: 100%;
+}
+
 /* Marcadores del mapa */
 .marker-dot-wrap {
   background: none;

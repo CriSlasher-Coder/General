@@ -17,8 +17,13 @@ interface PanelState {
 export interface PanelController {
   getVehicle(): VehicleParams;
   getTripOptions(): TripOptions;
+  /** Clave de agrupación para el historial/calibración: "marca|modelo". */
+  getVehicleKey(): string;
+  getVehicleLabel(): string;
   onCalculate(cb: () => void): void;
   onClear(cb: () => void): void;
+  /** Se invoca al cambiar la marca o el modelo seleccionado. */
+  onVehicleChange(cb: () => void): void;
   setBusy(busy: boolean): void;
 }
 
@@ -173,16 +178,19 @@ export function renderPanel(container: HTMLElement): PanelController {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
+  let vehicleChangeCb: () => void = () => {};
   brandSel.addEventListener('change', () => {
     fillModels(brandSel.value);
     const m = findModel(brandSel.value, modelSel.value);
     if (m) applyParams(m.params);
     persist();
+    vehicleChangeCb();
   });
   modelSel.addEventListener('change', () => {
     const m = findModel(brandSel.value, modelSel.value);
     if (m) applyParams(m.params);
     persist();
+    vehicleChangeCb();
   });
   container.addEventListener('change', persist);
 
@@ -198,11 +206,16 @@ export function renderPanel(container: HTMLElement): PanelController {
   return {
     getVehicle,
     getTripOptions,
+    getVehicleKey: () => `${brandSel.value}|${modelSel.value}`,
+    getVehicleLabel: () => `${brandSel.value} ${modelSel.value}`,
     onCalculate(cb) {
       calcCb = cb;
     },
     onClear(cb) {
       clearCb = cb;
+    },
+    onVehicleChange(cb) {
+      vehicleChangeCb = cb;
     },
     setBusy(busy) {
       $<HTMLButtonElement>('calculate').disabled = busy;
