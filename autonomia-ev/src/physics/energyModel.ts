@@ -86,6 +86,10 @@ export function simulateTrip(
   segments: SegmentInput[],
 ): TripResult {
   const rwf = options.realWorldFactor ?? DEFAULT_REAL_WORLD_FACTOR;
+  // Calibración por historial: multiplicador uniforme sobre el consumo
+  // (batería y bencina) que corrige sistemáticamente la predicción contra
+  // los resultados reales registrados. 1 = sin ajuste.
+  const cal = options.calibrationFactor ?? 1;
   const isPhev = vehicle.powertrain === 'phev';
   const capJ = kwhToJ(vehicle.batteryCapacityKwh);
   const floorJ = isPhev ? (capJ * (vehicle.socFloorPct ?? 25)) / 100 : 0;
@@ -158,7 +162,7 @@ export function simulateTrip(
           phys.wheelPowerW > 0
             ? (phys.wheelPowerW / vehicle.drivetrainEff) * rwf * phys.derate
             : -Math.min(-phys.wheelPowerW, vehicle.maxRegenPowerW) * vehicle.regenEff;
-        const battW = tractionW + phys.hvacW;
+        const battW = (tractionW + phys.hvacW) * cal;
         const tPart = phys.durationS * remaining;
         let fraction = remaining;
 
@@ -199,6 +203,7 @@ export function simulateTrip(
           hvacBattJ = Math.min(phys.hvacW * tPart, battJ - floorJ);
         }
         fuelPowerW += (phys.hvacW * tPart - hvacBattJ) / iceEff / tPart;
+        fuelPowerW *= cal;
 
         const partFuelL = (fuelPowerW * tPart) / fuelJPerL;
         if (fuelL > 0 && fuelL - partFuelL < 0 && depletedAtM === undefined) {

@@ -124,6 +124,17 @@ describe('simulateTrip — EV', () => {
     expect(res.arrivalSocPct).toBeGreaterThan(90);
   });
 
+  it('el factor de calibración escala el consumo uniformemente', () => {
+    const base = simulateTrip(EV, OPTS, repeat(segment(), 50));
+    const calibrated = simulateTrip(
+      EV,
+      { ...OPTS, calibrationFactor: 1.15 },
+      repeat(segment(), 50),
+    );
+    expect(calibrated.batteryUsedJ).toBeCloseTo(base.batteryUsedJ * 1.15, 0);
+    expect(calibrated.kwhPer100Km).toBeCloseTo(base.kwhPer100Km * 1.15, 6);
+  });
+
   it('ida y vuelta con viento cuesta más que sin viento (no linealidad en v²)', () => {
     const out = segment({ bearingDeg: 0, windSpeedMps: 8, windFromDeg: 0 });
     const back = segment({ bearingDeg: 180, windSpeedMps: 8, windFromDeg: 0 });

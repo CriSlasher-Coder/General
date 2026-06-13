@@ -35,6 +35,11 @@ export interface TripOptions {
   realWorldFactor?: number;
   /** PHEV: bencina inicial (L); default estanque lleno. */
   initialFuelL?: number;
+  /**
+   * Multiplicador uniforme de consumo derivado del historial real del
+   * vehículo (consumo real ÷ predicho). 1 = sin ajuste.
+   */
+  calibrationFactor?: number;
 }
 
 /** Un tramo de ruta con condiciones homogéneas. Unidades SI. */

@@ -69,4 +69,36 @@ export const STR = {
   warnNotFeasibleEv: (km: string) => `No llegarás: batería agotada en el km ${km}.`,
   warnNotFeasiblePhev: (km: string) => `No llegarás: bencina agotada en el km ${km}.`,
   errNoPoints: 'Selecciona origen y destino en el mapa.',
+
+  // Ubicaciones
+  origin: 'Origen',
+  destination: 'Destino',
+  originPlaceholder: 'Dirección de origen…',
+  destinationPlaceholder: 'Dirección de destino…',
+  useMyLocation: 'Usar mi ubicación',
+  locating: 'Obteniendo ubicación…',
+  mapClickHint: 'O toca el mapa: 1° clic = origen, 2° clic = destino.',
+
+  // Historial y resultado real
+  calibrationChip: (factor: string, n: number) =>
+    `Ajuste por historial: ×${factor} (${n} ${n === 1 ? 'viaje' : 'viajes'})`,
+  recordActualTitle: 'Registrar resultado real',
+  recordActualHint:
+    'Ingresa lo que muestra la pantalla del auto al terminar el viaje. Puedes adjuntar una foto del tablero.',
+  realConsumption: 'Consumo real (kWh/100 km)',
+  realArrivalSoc: 'Batería al llegar (%)',
+  realAvgSpeed: 'Velocidad promedio (km/h)',
+  attachPhoto: '📷 Adjuntar foto del tablero',
+  photoAttached: 'Foto adjunta',
+  saveActual: 'Guardar resultado',
+  saved: 'Resultado guardado. ¡Gracias! Mejorará las próximas predicciones.',
+  historyTitle: 'Historial de viajes',
+  historyEmpty: 'Aún no hay viajes registrados.',
+  colPredicted: 'Predicho',
+  colActual: 'Real',
+  pending: 'Pendiente',
+  addResult: 'Agregar resultado',
+  deleteTrip: 'Eliminar',
+  processingPhoto: 'Procesando foto…',
+  errPhoto: 'No se pudo procesar la foto.',
 } as const;

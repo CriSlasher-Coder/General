@@ -71,3 +71,18 @@ export async function mockWeatherAlongRoute(
 export function mockStraightDistanceM(a: LonLat, b: LonLat): number {
   return haversineM(a, b);
 }
+
+export async function mockGeocode(query: string): Promise<{ displayName: string; coord: LonLat }[]> {
+  return [
+    { displayName: `${query} (resultado de ejemplo 1), Santiago, Chile`, coord: [-70.6483, -33.4569] },
+    { displayName: `${query} (resultado de ejemplo 2), Valparaíso, Chile`, coord: [-71.6127, -33.0472] },
+  ];
+}
+
+export async function mockReverseGeocode(coord: LonLat): Promise<string> {
+  return `Lugar de ejemplo (${coord[1].toFixed(3)}, ${coord[0].toFixed(3)}), Chile`;
+}
+
+export async function mockCurrentLocation(): Promise<LonLat> {
+  return [-70.6483, -33.4569]; // Centro de Santiago
+}
